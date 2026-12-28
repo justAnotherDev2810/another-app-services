@@ -5,11 +5,9 @@ import com.microservice.job.api.dto.ExpenseRequestDto;
 import com.microservice.job.api.dto.ExpenseResponseDto;
 import com.microservice.job.api.dto.ExpenseTotalDto;
 import com.microservice.justanotherapp.service.ExpenseService;
-import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -84,5 +82,24 @@ public class ExpenseController {
                 categoryId, startDate, endDate);
 
         return ResponseEntity.ok(expenseService.getTotal(categoryId, startDate, endDate));
+    }
+
+
+    // ── DELETE /api/expenses/{id} ───────────────────────────────────────
+
+    @DeleteMapping("delete/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        log.info("[ExpenseController] DELETE /api/expenses/{}", id);
+        String response = expenseService.deleteExpense(id);
+        return ResponseEntity.ok().body(response);  // 200
+    }
+
+    // ── PATCH /api/expenses/{id} ────────────────────────────────────────
+
+    @PatchMapping("update/{id}")
+    public ResponseEntity<ExpenseResponseDto> update(@PathVariable Long id, @Valid @RequestBody ExpenseRequestDto request) {
+        log.info("[ExpenseController] PATCH /api/expenses/{}", id);
+        ExpenseResponseDto updated = expenseService.updateExpense(id, request);
+        return ResponseEntity.ok(updated);  // 200
     }
 }

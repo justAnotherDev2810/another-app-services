@@ -11,10 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Inbound payload for POST /api/expenses.
- * Jakarta Validation annotations drive the constraint checks —
- * GlobalExceptionHandler catches MethodArgumentNotValidException
- * and returns the standard ApiErrorResponse shape.
+ * Inbound payload for creating and updating expenses.
  */
 @Data
 @NoArgsConstructor
@@ -23,6 +20,7 @@ import java.time.LocalDate;
 public class ExpenseRequestDto {
 
     @NotNull(message = "userId is required")
+    @Positive(message = "userId must be greater than 0")
     private Long userId;
 
     @NotNull(message = "categoryId is required")

@@ -21,7 +21,7 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
      * Uses JPQL rather than Criteria API for readability.
      */
     @Query("""
-            SELECT new com.microservice.job.api.dto.ExpenseDto(e.id, e.userId, e.categoryId, e.amount, e.description, e.expenseDate, e.createdAt)
+            SELECT new com.microservice.job.api.dto.ExpenseDto(e.id, e.userId, e.categoryId, e.amount, e.description, e.expenseDate, e.createdAt, e.updatedAt)
             FROM Expense e
             WHERE (:categoryId IS NULL OR e.categoryId = :categoryId)
               AND (:startDate   IS NULL OR e.expenseDate >= :startDate)
@@ -42,7 +42,7 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
      * Uses JPQL rather than Criteria API for readability.
      */
     @Query("""
-            SELECT new com.microservice.job.api.dto.ExpenseDto(e.id, e.userId, e.categoryId, e.amount, e.description, e.expenseDate, e.createdAt)
+            SELECT new com.microservice.job.api.dto.ExpenseDto(e.id, e.userId, e.categoryId, e.amount, e.description, e.expenseDate, e.createdAt, e.updatedAt)
             FROM Expense e
             WHERE (:categoryId IS NULL OR e.categoryId = :categoryId)
               AND (:startDate   IS NULL OR e.expenseDate >= :startDate)

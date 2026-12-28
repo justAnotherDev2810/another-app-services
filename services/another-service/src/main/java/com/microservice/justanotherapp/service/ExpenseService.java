@@ -18,4 +18,8 @@ public interface ExpenseService {
                                      LocalDate endDate);
 
     ExpenseTotalDto getTotal(Long categoryId, LocalDate startDate, LocalDate endDate);
+
+    ExpenseResponseDto updateExpense(Long expenseId, ExpenseRequestDto request);
+
+    String deleteExpense(Long expenseId);
 }

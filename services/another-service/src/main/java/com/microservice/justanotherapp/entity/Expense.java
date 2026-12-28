@@ -52,6 +52,9 @@ public class Expense {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
     @PrePersist
     public void prePersist() {
         if (createdAt == null) createdAt = LocalDateTime.now();
@@ -67,6 +70,7 @@ public class Expense {
                 .description(expense.getDescription())
                 .expenseDate(expense.getExpenseDate())
                 .createdAt(expense.getCreatedAt())
+                .updatedAt(expense.getUpdatedAt())
                 .build();
     }
 

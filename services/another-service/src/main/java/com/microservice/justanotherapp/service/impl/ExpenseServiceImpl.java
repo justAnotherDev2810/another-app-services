@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -113,6 +114,39 @@ public class ExpenseServiceImpl implements ExpenseService {
                 .build();
     }
 
+    @Override
+    public ExpenseResponseDto updateExpense(Long expenseId, ExpenseRequestDto request) {
+        log.info("[ExpenseService] Updating expense id={}", expenseId);
+
+        Expense existingExpense = expenseRepository.findById(expenseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Expense", "id", expenseId));
+
+        // Validate categoryId exists — also fetch name for response denormalization
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category", "id", request.getCategoryId()));
+
+        existingExpense.setUserId(request.getUserId());
+        existingExpense.setCategoryId(request.getCategoryId());
+        existingExpense.setAmount(request.getAmount());
+        existingExpense.setDescription(request.getDescription());
+        existingExpense.setExpenseDate(request.getExpenseDate());
+        existingExpense.setUpdatedAt(LocalDateTime.now());
+
+        Expense updated = expenseRepository.save(existingExpense);
+
+        log.info("[ExpenseService] Updated expense id={}", updated.getId());
+        return toDto(fromEntity(updated), category.getName());
+    }
+
+    @Override
+    public String deleteExpense(Long expenseId) {
+        log.info("[ExpenseService] Deleting expense id={}", expenseId);
+        expenseRepository.findById(expenseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Expense", "id", expenseId));
+        expenseRepository.deleteById(expenseId);
+        return "Expense with id " + expenseId + " deleted successfully";
+    }
+
     // ── Mapper ────────────────────────────────────────────────────────────
     private ExpenseResponseDto toDto(ExpenseDto e, String categoryName) {
         return ExpenseResponseDto.builder()
@@ -124,6 +158,7 @@ public class ExpenseServiceImpl implements ExpenseService {
                 .description(e.getDescription())
                 .expenseDate(e.getExpenseDate())
                 .createdAt(e.getCreatedAt())
+                .updatedAt(e.getUpdatedAt())
                 .build();
     }
 }
